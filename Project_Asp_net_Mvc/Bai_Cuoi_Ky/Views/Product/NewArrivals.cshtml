@@ -1,0 +1,245 @@
+﻿@model IEnumerable<Bai_Cuoi_Ky.Models.Product>
+@{
+    ViewData["Title"] = "Danh Sách Sản Phẩm";
+}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Cormorant Garamond:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="~/css/product_Css/index.css" />
+<link rel="stylesheet" href="~/css/product_Css/newarrivals.css" />
+<style>
+    .hero-slider,
+    .hero-slider .slide,
+    .hero-slider .slide-bg {
+        height: 520px !important;
+    }
+
+        .hero-slider .slide-bg {
+            object-fit: cover;
+            width: 100%;
+        }
+</style>
+
+<div class="hero-slider">
+    <div class="slide slide-1 active">
+        <img class="slide-bg" src="/images/NewProducts/newbanner.jpg" alt="Banner 1" />
+        <div class="slide-overlay"></div>
+        <div class="slide-content" style="text-align:center; position:absolute; right:8%; max-width:520px;">
+            <h1 class="slide-title" style="font-size:3.5rem; font-weight:700; letter-spacing:4px;">
+                SẢN PHẨM MỚI
+            </h1>
+            <div style="width:60px; height:1px; background:white; margin:16px auto;"></div>
+            <p style="color:rgba(255,255,255,0.85); font-family:'Cormorant Garamond',serif; font-size:1.15rem; line-height:1.8; letter-spacing:0.5px;">
+                Cùng khám phá bộ sưu tập sản phẩm mới đẹp cao cấp của DKH với những thiết kế độc đáo đầy tính sáng tạo.
+                Đừng ngạc nhiên khi nhiều ánh mắt hướng về bạn khi đeo em nó nhé!
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="page-header">
+    <h1>SẢN PHẨM MỚI</h1>
+</div>
+<div class="page-layout">
+
+    <form method="get" action="@Url.Action("NewArrivals", "Product")">
+        <input type="hidden" name="categoryId" value="@ViewBag.CurrentCategory" />
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                @{
+                    var catName = (ViewBag.CurrentCategory as int?) switch
+                    {
+                        1 => "Vòng - Lắc",
+                        2 => "Nhẫn",
+                        3 => "Dây Chuyền",
+                        4 => "Bông Tai",
+                        6 => "Trang Sức Bộ",
+                        7 => "Phụ Kiện",
+                        _ => "Tất Cả"
+                    };
+                }
+                @catName
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-title">Chất Liệu</div>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="material" value="Bạc" /> Bạc
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="material" value="Vàng" /> Vàng
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="material" value="Da" /> Da
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-title">Giới Tính</div>
+                <label class="filter-radio">
+                    <input type="radio" name="gender" value="" checked /> Tất cả
+                </label>
+                <label class="filter-radio">
+                    <input type="radio" name="gender" value="nu" /> Nữ
+                </label>
+                <label class="filter-radio">
+                    <input type="radio" name="gender" value="nam" /> Nam
+                </label>
+                <label class="filter-radio">
+                    <input type="radio" name="gender" value="cap-doi" /> Cặp Đôi
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-title">Mức Giá</div>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="price" value="0-1000000" /> Dưới 1.000.000₫
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="price" value="1000000-2000000" /> 1 - 2 triệu
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="price" value="2000000-3000000" /> 2 - 3 triệu
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="price" value="3000000-5000000" /> 3 - 5 triệu
+                </label>
+                <label class="filter-checkbox">
+                    <input type="checkbox" name="price" value="5000000-999999999" /> Trên 5 triệu
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-title">Sắp Xếp</div>
+                <label class="filter-radio">
+                    <input type="radio" name="sort" value="" checked /> Mặc định
+                </label>
+                <label class="filter-radio">
+                    <input type="radio" name="sort" value="price-asc" /> Giá tăng dần
+                </label>
+                <label class="filter-radio">
+                    <input type="radio" name="sort" value="price-desc" /> Giá giảm dần
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group-title">Tìm Kiếm</div>
+                <input type="text" name="search" placeholder="Tên sản phẩm..."
+                       value="@ViewBag.Search"
+                       style="width:100%;padding:9px 12px;border:1px solid var(--border);font-family: 'Cormorant Garamond', serif;font-size:1rem;font-weight:600;color:var(--dark);" />
+            </div>
+
+            <button type="submit" class="filter-btn">Áp Dụng</button>
+            <a href="/Product/NewArrivals?categoryId=@ViewBag.CurrentCategory" class="filter-reset">Xóa Bộ Lọc</a>
+        </aside>
+    </form>
+
+    <div style="width: 100%;">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <p>Chưa có sản phẩm nào</p>
+            </div>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var item in Model)
+                {
+                    <div class="product-card">
+                        @if (!item.IsAvailable)
+                        {
+                            <span class="card-badge out-of-stock">Hết hàng</span>
+                        }
+                        <div class="new-badge-wrap">
+                            <span class="new-tag">MỚI</span>
+                        </div>
+                        @if (item.DiscountPrice.HasValue && item.DiscountPrice.Value > item.Price)
+                        {
+                            int percent = (int)((item.DiscountPrice.Value - item.Price) / item.DiscountPrice.Value * 100);
+                            <div class="sale-badge-wrap">
+                                <span class="sale-tag">GIẢM</span>
+                                <span class="sale-pct">@percent%</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <div class="card-img-wrap">
+                                <img class="card-img img-main" src="@item.ImageUrl" alt="@item.Name" />
+                                <img class="card-img img-hover"
+                                     src="@(!string.IsNullOrEmpty(item.ImageUrl2) ? item.ImageUrl2 : item.ImageUrl)"
+                                     alt="@item.Name" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-img-placeholder">💎</div>
+                        }
+
+                        <div class="card-body">
+                            <div class="card-category">@item.Material</div>
+                            <div class="card-name">@item.Name</div>
+                            <div class="price-cart-row">
+                                <div>
+                                    <span class="price-main">@item.Price.ToString("N0")₫</span>
+                                    @if (item.DiscountPrice.HasValue)
+                                    {
+                                        <span class="price-original">@item.DiscountPrice.Value.ToString("N0")₫</span>
+                                    }
+                                </div>
+                                <button type="button"
+                                        class="btn-outline-custom2 ajax-add-to-cart"
+                                        data-id="@item.Id">
+                                    🛒
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-actions">
+                            <a href="@Url.Action("Details", new { id = item.Id })">Xem Chi Tiết →</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+            {
+                <div class="pagination-container">
+                    <ul class="pagination">
+                        @if (ViewBag.CurrentPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="javascript:void(0)" onclick="goToPage(@(ViewBag.CurrentPage - 1))">« Trước</a>
+                            </li>
+                        }
+
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="javascript:void(0)" onclick="goToPage(@i)">@i</a>
+                            </li>
+                        }
+
+                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="javascript:void(0)" onclick="goToPage(@(ViewBag.CurrentPage + 1))">Sau »</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<script>
+    function goToPage(page) {
+        // Lấy URL hiện tại (đã bao gồm các thông số filter người dùng chọn)
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Đặt lại tham số page
+        urlParams.set('page', page);
+
+        // Load lại trang với URL mới
+        window.location.search = urlParams.toString();
+    }
+</script>
